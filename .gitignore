@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build / Docker
+*.log
+*.sqlite
+*.db
+
+# Benchmark outputs are committed; cache files are not
+backend/app/utils/cache.sqlite
+
+# Datasets
+# Benign set and inert payloads ARE committed (or LFS); generated embedded set is not.
+datasets/embedded/*.jpg
+datasets/embedded/*.png
+# Keep the ground truth CSV under version control:
+!datasets/embedded/ground_truth.csv

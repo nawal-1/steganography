@@ -1,0 +1,11 @@
+pipeline,label,technique,n,flagged,flag_rate_pct,median_ttfs_ms
+identity,benign,,1500,0,0.0,
+identity,embedded,,200,0,0.0,
+static,benign,,1500,144,9.6,4
+static,embedded,,200,192,96.0,8
+combined,benign,,1500,144,9.6,4
+combined,embedded,,200,192,96.0,8
+combined,embedded,lsb_stegano,50,42,84.0,
+combined,embedded,exif_embed,50,50,100.0,
+combined,embedded,appended_zip,50,50,100.0,
+combined,embedded,png_custom_chunk,50,50,100.0,

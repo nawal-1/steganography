@@ -1,0 +1,49 @@
+{
+  "sha256": "537ec831b8b1b40ef842994a66cf87c272d6448f310b6e8fcf549e8d8d29682f",
+  "filename": "lsb_stegano_000_00790.png",
+  "magic_type": "image/png",
+  "type_match": true,
+  "findings": [
+    {
+      "pipeline": "identity",
+      "signal": "sha256",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "hash": "537ec831b8b1b40ef842994a66cf87c272d6448f310b6e8fcf549e8d8d29682f"
+      },
+      "rationale": "SHA-256 uniquely identifies the exact byte sequence of a file and is the standard primary key for reputation lookups.",
+      "reference": "NIST FIPS 180-4, 2015"
+    },
+    {
+      "pipeline": "identity",
+      "signal": "magic_type",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "detected_type": "image/png"
+      },
+      "rationale": "Magic-byte inspection reveals the true file format independent of the declared extension and is a foundational triage step.",
+      "reference": "libmagic / file(1) manual, Darwin 2008"
+    },
+    {
+      "pipeline": "static",
+      "signal": "chi_square_lsb",
+      "severity": "critical",
+      "location": "pixel-plane",
+      "evidence": {
+        "max_p_value": 1.0,
+        "flagged_blocks": 704,
+        "total_blocks": 768,
+        "coverage": 0.9167,
+        "p_threshold": 0.95,
+        "coverage_threshold": 0.3,
+        "block_size": 1024
+      },
+      "rationale": "Chi-square analysis of pixel-value pair frequencies detects LSB steganography by testing whether adjacent values (2k, 2k+1) have been equalised by bit-flipping, a statistical signature invisible to byte-level or structural analysis.",
+      "reference": "Westfeld & Pfitzmann, 2000 - Attacks on Steganographic Systems"
+    }
+  ],
+  "summary": "3 findings (1 critical, 0 warning, 2 info)",
+  "created_at": "2026-01-01T00:00:00+00:00"
+}

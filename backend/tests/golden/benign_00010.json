@@ -1,0 +1,32 @@
+{
+  "sha256": "5274e3bc979010ff842def441b9eadea9809a86379873314723ceedbb5f5bf6c",
+  "filename": "00010.jpg",
+  "magic_type": "image/jpeg",
+  "type_match": true,
+  "findings": [
+    {
+      "pipeline": "identity",
+      "signal": "sha256",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "hash": "5274e3bc979010ff842def441b9eadea9809a86379873314723ceedbb5f5bf6c"
+      },
+      "rationale": "SHA-256 uniquely identifies the exact byte sequence of a file and is the standard primary key for reputation lookups.",
+      "reference": "NIST FIPS 180-4, 2015"
+    },
+    {
+      "pipeline": "identity",
+      "signal": "magic_type",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "detected_type": "image/jpeg"
+      },
+      "rationale": "Magic-byte inspection reveals the true file format independent of the declared extension and is a foundational triage step.",
+      "reference": "libmagic / file(1) manual, Darwin 2008"
+    }
+  ],
+  "summary": "2 findings (0 critical, 0 warning, 2 info)",
+  "created_at": "2026-01-01T00:00:00+00:00"
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stegoscope</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="bg-[#FCFCFC] text-slate-800 min-h-screen font-sans">
+  <header class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Stegoscope</h1>
+        <p class="text-sm text-slate-500 mt-0.5">Stegomalware Detection Toolkit</p>
+      </div>
+      <div id="health-indicator" class="text-xs text-slate-400 text-right">
+        <span class="inline-block w-2 h-2 rounded-full bg-slate-300 align-middle" id="health-dot"></span>
+        <span id="health-text" class="align-middle">checking…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 space-y-8">
+
+    <!-- Upload zone -->
+    <section>
+      <div id="dropzone"
+           class="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-xl p-12 text-center cursor-pointer transition bg-white">
+        <div class="text-slate-500 text-sm">
+          <p class="text-lg text-slate-700 font-medium mb-2">Drop a JPEG or PNG here</p>
+          <p>or <span class="text-blue-600 underline">click to browse</span></p>
+          <p class="mt-2 text-xs text-slate-400">Max 50 MB</p>
+        </div>
+        <input type="file" id="file-input" accept="image/jpeg,image/png" class="hidden" />
+      </div>
+
+      <!-- VirusTotal consent banner -->
+      <div class="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg text-sm">
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" id="vt-consent" class="mt-1 accent-amber-500" />
+          <span class="text-slate-600">
+            <strong class="text-amber-700">VirusTotal file upload consent.</strong>
+            By default only the file's SHA-256 hash is sent. Tick to allow full file upload for reputation analysis.
+            Default is <em>off</em>.
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results-section" class="hidden">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-semibold text-slate-900">Scan results</h2>
+        <div class="flex gap-2">
+          <button data-export="json" class="export-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-2 rounded border border-slate-300">Download JSON</button>
+          <button data-export="csv"  class="export-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-2 rounded border border-slate-300">Download CSV</button>
+          <button data-export="pdf"  class="export-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-2 rounded border border-slate-300">Download PDF</button>
+        </div>
+      </div>
+
+      <!-- Top-level facts: sha256, magic_type, type_match (acceptance criterion 3.5.5) -->
+      <div id="report-header" class="bg-white border border-slate-200 rounded-lg p-4 text-sm grid grid-cols-1 md:grid-cols-2 gap-3 shadow-sm"></div>
+
+      <!-- Tab bar -->
+      <div class="mt-6 border-b border-slate-200 flex gap-1" id="tabs">
+        <button data-tab="combined" class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-blue-500 text-slate-900">Combined</button>
+        <button data-tab="identity" class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Identity</button>
+        <button data-tab="static"   class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Static</button>
+        <button data-tab="dynamic"  class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Dynamic</button>
+      </div>
+
+      <!-- Findings list -->
+      <div id="findings-list" class="mt-4 space-y-2"></div>
+    </section>
+
+    <!-- Status line -->
+    <section id="status" class="text-sm text-slate-500"></section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-6 py-8 text-center text-xs text-slate-400">
+    Built with &#10084;&#65039; by Nawal
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "sha256": "bcd7d73d8e1f2b3fa25c707ca364899814dfa9c6dce7b4bed1bf4c71e1630042",
+  "filename": "exif_embed_000_00970.jpg",
+  "magic_type": "image/jpeg",
+  "type_match": true,
+  "findings": [
+    {
+      "pipeline": "identity",
+      "signal": "sha256",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "hash": "bcd7d73d8e1f2b3fa25c707ca364899814dfa9c6dce7b4bed1bf4c71e1630042"
+      },
+      "rationale": "SHA-256 uniquely identifies the exact byte sequence of a file and is the standard primary key for reputation lookups.",
+      "reference": "NIST FIPS 180-4, 2015"
+    },
+    {
+      "pipeline": "identity",
+      "signal": "magic_type",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "detected_type": "image/jpeg"
+      },
+      "rationale": "Magic-byte inspection reveals the true file format independent of the declared extension and is a foundational triage step.",
+      "reference": "libmagic / file(1) manual, Darwin 2008"
+    },
+    {
+      "pipeline": "static",
+      "signal": "exif_inconsistency",
+      "severity": "warning",
+      "location": "exif.UserComment",
+      "evidence": {
+        "reason": "oversized_user_comment",
+        "user_comment_size": 264,
+        "warn_threshold": 128,
+        "critical_threshold": 2048,
+        "preview": "ASCII\u0000\u0000\u0000INERT-TEST-PAYLOAD-SHORT: This is a harmless placeholder string used by "
+      },
+      "rationale": "Missing, contradictory or abnormally large EXIF tags can expose metadata-based data hiding or repackaging of an image.",
+      "reference": "Fridrich, Goljan & Du, 2001 - Reliable detection of LSB steganography"
+    },
+    {
+      "pipeline": "static",
+      "signal": "suspicious_string",
+      "severity": "warning",
+      "location": "78-333",
+      "evidence": {
+        "match": "INERT-TEST-PAYLOAD-SHORT: This is a harmless placeholder string used by the stegomalware detection toolkit's test-set generator. It contains no executable content, no URLs, no shellcode, and no real secrets. Signature: STEGOMALWARE-TOOLKIT-COMP1682-NAWAL.",
+        "truncated": false,
+        "offset": 78,
+        "length": 255,
+        "classification": "long_text"
+      },
+      "rationale": "Long printable ASCII runs - especially URL-like, base64-like, or script-like - rarely occur by chance in compressed image data.",
+      "reference": "Ker, 2005 - Steganalysis of LSB matching"
+    }
+  ],
+  "summary": "4 findings (0 critical, 2 warning, 2 info)",
+  "created_at": "2026-01-01T00:00:00+00:00"
+}

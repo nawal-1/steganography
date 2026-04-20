@@ -1,0 +1,30 @@
+# Stegomalware Detection Toolkit — compose file
+# Author: Nawal Ebnetaib Mohammed (COMP1682)
+#
+# Usage:
+#   cp .env.example .env   # then fill in VT_API_KEY if you have one
+#   make build
+#   make up
+#
+# The datasets directory is bind-mounted read-only so the container can
+# run the benchmark against the real benign + embedded sets without the
+# images ever landing in a container layer.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stegomalware-toolkit:latest
+    container_name: stegomalware-toolkit
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./datasets:/app/datasets:ro
+      - ./benchmark_results:/app/benchmark_results

@@ -1,0 +1,31 @@
+/* Stegoscope — light theme styles layered over Tailwind. */
+
+.tab-btn.active {
+  border-bottom-color: #3b82f6;
+  color: #0f172a;
+}
+
+.finding-card {
+  transition: background 120ms ease;
+}
+.finding-card:hover {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.finding-card details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.finding-card details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Severity colours — tuned for light backgrounds */
+.severity-info     { color: #2563eb; border-left-color: #3b82f6; }
+.severity-warning  { color: #b45309; border-left-color: #f59e0b; }
+.severity-critical { color: #dc2626; border-left-color: #ef4444; }
+
+#dropzone.dragover {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.04);
+}

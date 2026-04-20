@@ -1,0 +1,28 @@
+# Things the Docker build should never copy in
+.git
+.github
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.DS_Store
+.idea
+.vscode
+
+# Datasets live on a bind mount, not inside the image
+datasets/
+
+# Local dev artefacts
+.env
+*.sqlite
+*.db
+benchmark_results/
+testing_screenshots/
+.playwright-mcp/
+
+# Docs that are not runtime-required
+docs/proposal.pdf
+docs/wireframes/

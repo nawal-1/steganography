@@ -1,0 +1,1 @@
+INERT-TEST-PAYLOAD-SHORT: This is a harmless placeholder string used by the stegomalware detection toolkit's test-set generator. It contains no executable content, no URLs, no shellcode, and no real secrets. Signature: STEGOMALWARE-TOOLKIT-COMP1682-NAWAL.

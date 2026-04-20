@@ -1,0 +1,78 @@
+{
+  "sha256": "5a6d84146f861b785dbf8832434351662dccb2ed65e94efb47dbeaeacffa46f8",
+  "filename": "png_custom_chunk_000_00101.png",
+  "magic_type": "image/png",
+  "type_match": true,
+  "findings": [
+    {
+      "pipeline": "identity",
+      "signal": "sha256",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "hash": "5a6d84146f861b785dbf8832434351662dccb2ed65e94efb47dbeaeacffa46f8"
+      },
+      "rationale": "SHA-256 uniquely identifies the exact byte sequence of a file and is the standard primary key for reputation lookups.",
+      "reference": "NIST FIPS 180-4, 2015"
+    },
+    {
+      "pipeline": "identity",
+      "signal": "magic_type",
+      "severity": "info",
+      "location": null,
+      "evidence": {
+        "detected_type": "image/png"
+      },
+      "rationale": "Magic-byte inspection reveals the true file format independent of the declared extension and is a foundational triage step.",
+      "reference": "libmagic / file(1) manual, Darwin 2008"
+    },
+    {
+      "pipeline": "static",
+      "signal": "unusual_chunk",
+      "severity": "warning",
+      "location": "412219-412487",
+      "evidence": {
+        "chunk_type": "stGo",
+        "chunk_offset": 412219,
+        "chunk_size": 256,
+        "preview_hex": "494e4552542d544553542d5041594c4f"
+      },
+      "rationale": "Ancillary PNG chunks with non-standard type codes are a known vector for hiding arbitrary data inside an otherwise valid PNG.",
+      "reference": "ISO/IEC 15948:2004 - PNG specification, 11.3 (Additional chunks)"
+    },
+    {
+      "pipeline": "static",
+      "signal": "suspicious_string",
+      "severity": "warning",
+      "location": "412223-412482",
+      "evidence": {
+        "match": "stGoINERT-TEST-PAYLOAD-SHORT: This is a harmless placeholder string used by the stegomalware detection toolkit's test-set generator. It contains no executable content, no URLs, no shellcode, and no real secrets. Signature: STEGOMALWARE-TOOLKIT-COMP1682-NAW",
+        "truncated": true,
+        "offset": 412223,
+        "length": 259,
+        "classification": "long_text"
+      },
+      "rationale": "Long printable ASCII runs - especially URL-like, base64-like, or script-like - rarely occur by chance in compressed image data.",
+      "reference": "Ker, 2005 - Steganalysis of LSB matching"
+    },
+    {
+      "pipeline": "static",
+      "signal": "chi_square_lsb",
+      "severity": "critical",
+      "location": "pixel-plane",
+      "evidence": {
+        "max_p_value": 1.0,
+        "flagged_blocks": 760,
+        "total_blocks": 768,
+        "coverage": 0.9896,
+        "p_threshold": 0.95,
+        "coverage_threshold": 0.3,
+        "block_size": 1024
+      },
+      "rationale": "Chi-square analysis of pixel-value pair frequencies detects LSB steganography by testing whether adjacent values (2k, 2k+1) have been equalised by bit-flipping, a statistical signature invisible to byte-level or structural analysis.",
+      "reference": "Westfeld & Pfitzmann, 2000 - Attacks on Steganographic Systems"
+    }
+  ],
+  "summary": "5 findings (1 critical, 2 warning, 2 info)",
+  "created_at": "2026-01-01T00:00:00+00:00"
+}
